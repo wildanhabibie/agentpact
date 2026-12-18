@@ -1,0 +1,140 @@
+{
+  "description": "Real read-only CLI output against Stellar testnet (unsigned RPC simulations + getTransaction). No signing, no submission.",
+  "generatedAt": "2026-12-18T13:23:37.798Z",
+  "contractId": "CAXN26VWN4QZKCCTO3VRMJUHVL3OWD7ATF2A7JDPBBJ6ADWZ22WQOGAD",
+  "rpc": "https://soroban-testnet.stellar.org",
+  "commands": {
+    "node cli/pact.mjs inspect 0": {
+      "id": "0",
+      "contractId": "CAXN26VWN4QZKCCTO3VRMJUHVL3OWD7ATF2A7JDPBBJ6ADWZ22WQOGAD",
+      "network": "testnet",
+      "owner": "GCTWJV3L53NXENTWABG4KMZXJPTFONFDPYR2PTNFEKQUM7GPN7ZJYUAL",
+      "worker": "GDU2RAI6ALN53DUHVSQQOOOER2GK4ZZCG2OCBQ3SINPWVEJJVGBKPACM",
+      "reviewer": "GAHOOUYUHPS3GULJG4IMYIKHOZJXK6NLNVKRHJYXPHBRC4FMYQVLOJGU",
+      "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "specHash": "fcf81db4b3cb6c67627fee03c2487268c81cc5d311f34d01a0654f4039271741",
+      "totalStroops": "1000000000",
+      "totalXlm": "100",
+      "fundedStroops": "1000000000",
+      "fundedXlm": "100",
+      "releasedStroops": "1000000000",
+      "releasedXlm": "100",
+      "refundedStroops": "0",
+      "refundedXlm": "0",
+      "statusCode": 3,
+      "status": "Completed",
+      "milestones": [
+        {
+          "index": 0,
+          "amountStroops": "200000000",
+          "amountXlm": "20",
+          "statusCode": 2,
+          "status": "Released",
+          "evidence": "b2a06d492eead633894a998936e4ff848e7da8c56cc8c2895df260352221b679"
+        },
+        {
+          "index": 1,
+          "amountStroops": "500000000",
+          "amountXlm": "50",
+          "statusCode": 2,
+          "status": "Released",
+          "evidence": "b2a06d492eead633894a998936e4ff848e7da8c56cc8c2895df260352221b679"
+        },
+        {
+          "index": 2,
+          "amountStroops": "300000000",
+          "amountXlm": "30",
+          "statusCode": 2,
+          "status": "Released",
+          "evidence": "b2a06d492eead633894a998936e4ff848e7da8c56cc8c2895df260352221b679"
+        }
+      ]
+    },
+    "node cli/pact.mjs status 1": {
+      "id": "1",
+      "contractId": "CAXN26VWN4QZKCCTO3VRMJUHVL3OWD7ATF2A7JDPBBJ6ADWZ22WQOGAD",
+      "network": "testnet",
+      "statusCode": 4,
+      "status": "Cancelled"
+    },
+    "node cli/pact.mjs accounting 0": {
+      "id": "0",
+      "contractId": "CAXN26VWN4QZKCCTO3VRMJUHVL3OWD7ATF2A7JDPBBJ6ADWZ22WQOGAD",
+      "network": "testnet",
+      "fundedStroops": "1000000000",
+      "fundedXlm": "100",
+      "releasedStroops": "1000000000",
+      "releasedXlm": "100",
+      "refundedStroops": "0",
+      "refundedXlm": "0",
+      "remainingStroops": "0",
+      "remainingXlm": "0",
+      "invariantHolds": true
+    },
+    "node cli/pact.mjs accounting 1": {
+      "id": "1",
+      "contractId": "CAXN26VWN4QZKCCTO3VRMJUHVL3OWD7ATF2A7JDPBBJ6ADWZ22WQOGAD",
+      "network": "testnet",
+      "fundedStroops": "100000000",
+      "fundedXlm": "10",
+      "releasedStroops": "0",
+      "releasedXlm": "0",
+      "refundedStroops": "100000000",
+      "refundedXlm": "10",
+      "remainingStroops": "0",
+      "remainingXlm": "0",
+      "invariantHolds": true
+    },
+    "node cli/pact.mjs inspect 1": {
+      "id": "1",
+      "contractId": "CAXN26VWN4QZKCCTO3VRMJUHVL3OWD7ATF2A7JDPBBJ6ADWZ22WQOGAD",
+      "network": "testnet",
+      "owner": "GCTWJV3L53NXENTWABG4KMZXJPTFONFDPYR2PTNFEKQUM7GPN7ZJYUAL",
+      "worker": "GDU2RAI6ALN53DUHVSQQOOOER2GK4ZZCG2OCBQ3SINPWVEJJVGBKPACM",
+      "reviewer": "GAHOOUYUHPS3GULJG4IMYIKHOZJXK6NLNVKRHJYXPHBRC4FMYQVLOJGU",
+      "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "specHash": "fcf81db4b3cb6c67627fee03c2487268c81cc5d311f34d01a0654f4039271741",
+      "totalStroops": "100000000",
+      "totalXlm": "10",
+      "fundedStroops": "100000000",
+      "fundedXlm": "10",
+      "releasedStroops": "0",
+      "releasedXlm": "0",
+      "refundedStroops": "100000000",
+      "refundedXlm": "10",
+      "statusCode": 4,
+      "status": "Cancelled",
+      "milestones": [
+        {
+          "index": 0,
+          "amountStroops": "100000000",
+          "amountXlm": "10",
+          "statusCode": 3,
+          "status": "Refunded",
+          "evidence": null
+        }
+      ]
+    },
+    "node cli/pact.mjs milestone 0 1": {
+      "agreementId": "0",
+      "index": 1,
+      "amountStroops": "500000000",
+      "amountXlm": "50",
+      "statusCode": 2,
+      "status": "Released",
+      "evidence": "b2a06d492eead633894a998936e4ff848e7da8c56cc8c2895df260352221b679"
+    },
+    "node cli/pact.mjs verify 98b9c172f0bd017375d07d624d2c1c9d45019c97d1390be442f6670010eb98d8": {
+      "txHash": "98b9c172f0bd017375d07d624d2c1c9d45019c97d1390be442f6670010eb98d8",
+      "found": true,
+      "successful": true,
+      "status": "SUCCESS",
+      "source": "soroban-rpc",
+      "ledger": 6315106,
+      "createdAt": "1797599185",
+      "applicationOrder": 35,
+      "feeBump": false,
+      "returnValue": null
+    }
+  }
+}

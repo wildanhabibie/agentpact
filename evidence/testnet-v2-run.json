@@ -1,0 +1,187 @@
+{
+  "network": "testnet",
+  "version": 2,
+  "rpc": "https://soroban-testnet.stellar.org",
+  "startedAt": "2026-12-18T13:29:38.714Z",
+  "steps": [
+    {
+      "label": "upload-wasm-v2",
+      "txHash": "d9b52ec0aada6a38c8daf0e4ed4a5ebc86cd1b0812e2e3dff888cf9cf695a8f1",
+      "ledger": 6315387,
+      "returnValue": {
+        "0": 88,
+        "1": 18,
+        "2": 23,
+        "3": 58,
+        "4": 143,
+        "5": 26,
+        "6": 104,
+        "7": 62,
+        "8": 177,
+        "9": 101,
+        "10": 172,
+        "11": 15,
+        "12": 141,
+        "13": 43,
+        "14": 233,
+        "15": 121,
+        "16": 49,
+        "17": 229,
+        "18": 169,
+        "19": 29,
+        "20": 243,
+        "21": 213,
+        "22": 212,
+        "23": 72,
+        "24": 155,
+        "25": 182,
+        "26": 38,
+        "27": 62,
+        "28": 225,
+        "29": 234,
+        "30": 67,
+        "31": 217
+      }
+    },
+    {
+      "label": "create-contract-v2",
+      "txHash": "51c8359b2e8d4c93490e1dd5ef7a23dd707a04a0e420f1c06112984eebff15f0",
+      "ledger": 6315388,
+      "returnValue": "CBCGMR2P46GGGACFHKZSRBUT6LYJ7W3XICJPUXPCOD7PEFIHAIQTWGX4"
+    },
+    {
+      "label": "a-create",
+      "txHash": "44fc972dc047144aa6890e8d57f2f1c5552a77cb900ab02de0facff2bd2d308b",
+      "ledger": 6315389,
+      "returnValue": "0"
+    },
+    {
+      "label": "a-fund",
+      "txHash": "8913926dc5e58af8a2f3f4744b5f511bd46b89c7588aad7c84f4f5dbf5939c55",
+      "ledger": 6315390,
+      "returnValue": null
+    },
+    {
+      "label": "a-accept",
+      "txHash": "1ce2a569e179cdeeef6170c327db844bbdc0e9c89fa8ab7c1c2d661cadb9baf2",
+      "ledger": 6315391,
+      "returnValue": null
+    },
+    {
+      "label": "a-m0-submit",
+      "txHash": "5fe70c51b9ce876a87e85e22bb505624baca0870c44be832f5034c8d0b9e53a8",
+      "ledger": 6315392,
+      "returnValue": null
+    },
+    {
+      "label": "a-m0-request-revision",
+      "txHash": "fef691d3a5cc7e81f054b5616748f89c688d9fb2685054ab757b8c7c16991b12",
+      "ledger": 6315393,
+      "returnValue": null
+    },
+    {
+      "label": "a-m0-resubmit",
+      "txHash": "76c5fb604b629951736fbe1a9da82f10e3322ffee6b192893dbc43f39430c454",
+      "ledger": 6315394,
+      "returnValue": null
+    },
+    {
+      "label": "a-m0-approve-release",
+      "txHash": "7278db96a81b02eb258a63ab5765cb9ab02ade6f21486092a039c0f188ec1c8a",
+      "ledger": 6315395,
+      "returnValue": null
+    },
+    {
+      "label": "a-m1-submit",
+      "txHash": "78fb0b862f619ef040b6125205c39795e2ce572ea166db44ae904c4e51661acc",
+      "ledger": 6315396,
+      "returnValue": null
+    },
+    {
+      "label": "a-m1-raise-dispute",
+      "txHash": "bb0a653d311dc3cc1f50bf5705349e8a41f177502162e799ca8dbae9c77a7440",
+      "ledger": 6315397,
+      "returnValue": null
+    },
+    {
+      "label": "a-m1-resolve-release",
+      "txHash": "fd685f65b453d00fd1ce380902b828f947bd15550c2759e875319d4fe9d1964d",
+      "ledger": 6315398,
+      "returnValue": null
+    },
+    {
+      "label": "a-m2-submit",
+      "txHash": "b05f8f48f6d7d18dd0870c15051dfce2f2e6c7ccb621eae377eef90a4c7b443d",
+      "ledger": 6315399,
+      "returnValue": null
+    },
+    {
+      "label": "a-m2-raise-dispute",
+      "txHash": "fe8aaf19dee01c37997843162fd531ab8d3b11515f30017523e3680232986e21",
+      "ledger": 6315400,
+      "returnValue": null
+    },
+    {
+      "label": "a-m2-resolve-refund",
+      "txHash": "267b5e25d996df0de26a0bf167e130388968ac1b87e9e7342d2e1d030eeab5bb",
+      "ledger": 6315401,
+      "returnValue": null
+    },
+    {
+      "label": "b-create-deadline",
+      "txHash": "20d6f341fe73b362cb96f4103e6eccafd959ea81ff2f63226ef27a2e04dacdec",
+      "ledger": 6315402,
+      "returnValue": "1"
+    },
+    {
+      "label": "b-fund",
+      "txHash": "2855a9f6626afd0206586c614ad889a396440061966aa9255fb0df8085f91bbc",
+      "ledger": 6315403,
+      "returnValue": null
+    },
+    {
+      "label": "b-accept",
+      "txHash": "a5d936b1612b0a3c734fb313a45601f125430482269eaf5ada8889c731a56071",
+      "ledger": 6315404,
+      "returnValue": null
+    },
+    {
+      "label": "b-claim-expired",
+      "txHash": "5579f8cbfd3cc55af57bd72a6594fb1888c63fad8b410b784163df779164d5f9",
+      "ledger": 6315409,
+      "returnValue": null
+    }
+  ],
+  "addresses": {
+    "owner": "GCTWJV3L53NXENTWABG4KMZXJPTFONFDPYR2PTNFEKQUM7GPN7ZJYUAL",
+    "worker": "GDU2RAI6ALN53DUHVSQQOOOER2GK4ZZCG2OCBQ3SINPWVEJJVGBKPACM",
+    "reviewer": "GAHOOUYUHPS3GULJG4IMYIKHOZJXK6NLNVKRHJYXPHBRC4FMYQVLOJGU",
+    "resolver": "GDJ3MP6JAKPHAG36D7WQQIPIYUELPHDPFL74GSARIO76B4J72YVC7RF2",
+    "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+  },
+  "wasmSha256": "5812173a8f1a683eb165ac0f8d2be97931e5a91df3d5d4489bb6263ee1ea43d9",
+  "wasmBytes": 16323,
+  "contractId": "CBCGMR2P46GGGACFHKZSRBUT6LYJ7W3XICJPUXPCOD7PEFIHAIQTWGX4",
+  "agreementA": {
+    "id": "0",
+    "accounting": [
+      "150000000",
+      "100000000",
+      "50000000",
+      "0"
+    ],
+    "status": 6
+  },
+  "agreementB": {
+    "id": "1",
+    "deadline": 1797600686,
+    "accounting": [
+      "30000000",
+      "0",
+      "30000000",
+      "0"
+    ],
+    "status": 6
+  },
+  "finishedAt": "2026-12-18T13:31:41.528Z"
+}

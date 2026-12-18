@@ -30,15 +30,38 @@ funded == released + refunded + remaining,  remaining >= 0
   fee, AI assistance not prohibited, deadline 30 Dec 2026 03:00 WIB).
 - Implemented: Soroban contract `contracts/agentpact` (create, fund, accept,
   submit evidence commitment, approve+release, cancel/refund, accounting
-  views), authorization enforced per role, duplicate payment rejected.
+  views; v2 adds request_revision, raise/resolve dispute, deadlines,
+  claim_expired), authorization enforced per role, duplicate payment rejected.
 - Deployed and exercised on Stellar Testnet (18 Dec 2026). Contract ID:
   `CAXN26VWN4QZKCCTO3VRMJUHVL3OWD7ATF2A7JDPBBJ6ADWZ22WQOGAD`.
   A 100 testnet XLM agreement (milestones 20/50/30) completed with
   accounting `funded 1000000000 / released 1000000000 / refunded 0 /
   remaining 0` stroops, plus a funded-then-cancelled agreement refunded in
   full. Every transaction hash is in `evidence/testnet-run.json`.
-- Not yet: polished frontend, TypeScript SDK/CLI, dispute resolver,
-  delegated agent spending policies. These are future work, not claimed.
+- v2 hardening deployed and exercised on Stellar Testnet (18 Dec 2026).
+  Contract ID: `CBCGMR2P46GGGACFHKZSRBUT6LYJ7W3XICJPUXPCOD7PEFIHAIQTWGX4`.
+  Adds reviewer revision requests (evidence cleared, resubmit allowed),
+  a bounded dispute resolver (release or refund exactly the disputed
+  milestone, nothing else), submission deadlines (ledger time), and
+  `claim_expired` so unsubmitted milestones refund after the deadline
+  instead of locking escrow. Exercised live: revision loop, dispute
+  release, dispute refund ending `Settled` at
+  `150000000 / 100000000 / 50000000 / 0` stroops, and a deadline-expiry
+  refund ending `Settled` at `30000000 / 0 / 30000000 / 0`.
+  Evidence: `evidence/testnet-v2-run.json`, script
+  `scripts/testnet-v2-demo.mjs`. Contract tests: 19 passed.
+- Frontend dashboard (`frontend/`): read-only, TESTNET badge, live
+  `get_agreement`/`get_accounting` reads from testnet RPC, milestone and
+  accounting views, transaction evidence, local SHA-256 evidence
+  verification, unauthorized actions disabled with reasons, mobile
+  responsive, reduced-motion. Serve from repo root:
+  `python3 -m http.server 8000`, open `http://localhost:8000/frontend/`.
+- TypeScript SDK + CLI (`sdk/`, `cli/pact.mjs`): read-only
+  `inspect`, `status`, `accounting`, `milestone`, `verify` against real
+  testnet RPC, JSON output, no secret handling, no signing.
+  Example: `node cli/pact.mjs inspect 0`.
+- Not yet: delegated agent spending policies, wallet signing in the
+  dashboard. These are future work, not claimed.
 
 ## Why Stellar
 

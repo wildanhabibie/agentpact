@@ -1,17 +1,21 @@
 {
   "name": "agentpact",
   "version": "1.0.0",
-  "description": "Programmable work agreements and milestone escrow for humans, freelancers, developers, and autonomous AI agents — on Stellar Testnet.",
+  "description": "Programmable work agreements and milestone escrow for humans, freelancers, developers, and autonomous AI agents \u2014 on Stellar Testnet.",
   "main": "index.js",
   "directories": {
     "doc": "docs"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "pact": "node cli/pact.mjs",
+    "demo": "node scripts/testnet-demo.mjs",
+    "demo:v2": "node scripts/testnet-v2-demo.mjs",
+    "serve": "python3 -m http.server 8000",
+    "test:cli": "node cli/pact.mjs inspect 0 && node cli/pact.mjs accounting 0"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "private": "true",
   "type": "module",
   "dependencies": {

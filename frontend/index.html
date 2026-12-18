@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGENTPACT — Milestone Escrow Dashboard (Stellar Testnet)</title>
+<meta name="description" content="Read-only dashboard for the AGENTPACT milestone escrow contract on Stellar Testnet. Test assets have no monetary value.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#agreements">Skip to agreements</a>
+
+<header class="hero">
+  <img class="hero-img" src="assets/hero.webp" alt="Illustration: a client and a robot agent shake hands over a glowing escrow vault while a reviewer inspects a document with a magnifier.">
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Programmable milestone escrow for human &amp; AI-agent work</p>
+    <h1>AGENTPACT</h1>
+    <p class="lede">Funds lock in a Soroban contract, release milestone by milestone
+      only after reviewer approval, and refund cleanly if work never starts.</p>
+    <p class="testnet-badge" role="note">
+      <span class="testnet-word">TESTNET</span>
+      <span>Stellar Testnet only — test XLM has no monetary value. This dashboard is read-only and never signs.</span>
+    </p>
+    <dl class="hero-meta">
+      <div><dt>Contract</dt><dd><code id="contract-id">CAXN26VWN4QZKCCTO3VRMJUHVL3OWD7ATF2A7JDPBBJ6ADWZ22WQOGAD</code>
+        <button type="button" class="copy" data-copy="CAXN26VWN4QZKCCTO3VRMJUHVL3OWD7ATF2A7JDPBBJ6ADWZ22WQOGAD" aria-label="Copy contract ID">Copy</button></dd></div>
+      <div><dt>RPC</dt><dd><code>https://soroban-testnet.stellar.org</code></dd></div>
+      <div><dt>Asset</dt><dd>Native test XLM (SAC <code>CDLZFC3S…GCYSC</code>)</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+  <section class="statusbar" aria-live="polite">
+    <p id="live-status" class="live-status loading">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="live-status-text">Loading live contract state from Stellar Testnet RPC…</span>
+    </p>
+    <button type="button" id="refresh" class="btn ghost">Re-read chain state</button>
+  </section>
+  <p id="rpc-error" class="error-banner" hidden></p>
+
+  <section id="agreements" aria-labelledby="agreements-h">
+    <h2 id="agreements-h">Agreements on chain</h2>
+    <p class="section-note">Read live with <code>simulateTransaction</code> calls to
+      <code>get_agreement</code> and <code>get_accounting</code>. Simulation signs nothing and moves no funds.</p>
+    <div class="cards">
+      <article class="card" id="agreement-0" aria-labelledby="a0-h">
+        <h3 id="a0-h">Agreement #0 — completed lifecycle</h3>
+        <div class="card-body"><p class="placeholder">Reading agreement 0…</p></div>
+      </article>
+      <article class="card" id="agreement-1" aria-labelledby="a1-h">
+        <h3 id="a1-h">Agreement #1 — cancelled, refunded</h3>
+        <div class="card-body"><p class="placeholder">Reading agreement 1…</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="lifecycle-h">
+    <h2 id="lifecycle-h">How the escrow lifecycle works</h2>
+    <div class="diagram-wrap">
+      <svg class="diagram" viewBox="0 0 960 300" role="img"
+           aria-label="Lifecycle diagram: create, fund, accept, submit evidence, approve, release payment. Cancel before acceptance refunds the owner. Revision loops, dispute resolution, and deadline expiry are live in the v2 contract.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#67e8f9"></path>
+          </marker>
+          <marker id="arr-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"></path>
+          </marker>
+        </defs>
+        <!-- main flow -->
+        <g font-family="inherit">
+          <g class="node"><rect x="10" y="70" width="128" height="64" rx="14"></rect>
+            <text x="74" y="97" class="n-title">Create</text><text x="74" y="117" class="n-sub">owner sets terms</text></g>
+          <g class="node"><rect x="172" y="70" width="128" height="64" rx="14"></rect>
+            <text x="236" y="97" class="n-title">Fund</text><text x="236" y="117" class="n-sub">exact total locked</text></g>
+          <g class="node"><rect x="334" y="70" width="128" height="64" rx="14"></rect>
+            <text x="398" y="97" class="n-title">Accept</text><text x="398" y="117" class="n-sub">worker opts in</text></g>
+          <g class="node"><rect x="496" y="70" width="140" height="64" rx="14"></rect>
+            <text x="566" y="97" class="n-title">Submit</text><text x="566" y="117" class="n-sub">evidence digest</text></g>
+          <g class="node"><rect x="670" y="70" width="128" height="64" rx="14"></rect>
+            <text x="734" y="97" class="n-title">Approve</text><text x="734" y="117" class="n-sub">reviewer checks</text></g>
+          <g class="node ok"><rect x="832" y="70" width="118" height="64" rx="14"></rect>
+            <text x="891" y="97" class="n-title">Release</text><text x="891" y="117" class="n-sub">paid once, atomic</text></g>
+          <path class="edge" d="M138,102 H168" marker-end="url(#arr)"></path>
+          <path class="edge" d="M300,102 H330" marker-end="url(#arr)"></path>
+          <path class="edge" d="M462,102 H492" marker-end="url(#arr)"></path>
+          <path class="edge" d="M636,102 H666" marker-end="url(#arr)"></path>
+          <path class="edge" d="M798,102 H828" marker-end="url(#arr)"></path>
+          <!-- cancel / refund branch -->
+          <path class="edge violet" d="M236,134 V196 H398" marker-end="url(#arr-v)"></path>
+          <g class="node warn"><rect x="334" y="196" width="220" height="64" rx="14"></rect>
+            <text x="444" y="223" class="n-title">Cancel → Refund</text>
+            <text x="444" y="243" class="n-sub">only before acceptance · exact, once</text></g>
+          <text x="250" y="172" class="n-edge">before accept</text>
+          <!-- v2 -->
+          <g class="node v2"><rect x="670" y="196" width="280" height="64" rx="14"></rect>
+            <text x="810" y="223" class="n-title">Revision loop · Dispute resolver</text>
+            <text x="810" y="243" class="n-sub">live in v2 contract CBCGMR2P…WGX4</text></g>
+          <path class="edge dashed" d="M734,134 V192" marker-end="url(#arr-v)"></path>
+        </g>
+      </svg>
+    </div>
+    <ul class="lifecycle-notes">
+      <li><strong>Completed path (agreement #0):</strong> 100 test XLM split 20 / 50 / 30, each milestone submitted, approved, and released exactly once.</li>
+      <li><strong>Refund path (agreement #1):</strong> 10 test XLM funded, cancelled before the worker accepted, refunded in full to the owner.</li>
+      <li><strong>v2 live on testnet:</strong> revision requests, bounded dispute resolution, and deadline expiry run in contract <code>CBCGMR2P46GGGACFHKZSRBUT6LYJ7W3XICJPUXPCOD7PEFIHAIQTWGX4</code> (evidence/testnet-v2-run.json). This dashboard reads the v1 agreements above.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="verify-h">
+    <h2 id="verify-h">Verify a deliverable against the chain</h2>
+    <p class="section-note">Pick a local file or paste text. Its SHA-256 is computed in your browser
+      (<code>crypto.subtle</code>) — nothing is uploaded. A match proves the bytes are
+      <strong>identical</strong> to what the worker committed on chain: integrity verified.
+      It does <strong>not</strong> prove the work is good: quality is the reviewer's judgement, not the hash's.</p>
+    <div class="verify-grid">
+      <div class="verify-controls">
+        <label for="file-input">Deliverable file</label>
+        <input type="file" id="file-input">
+        <label for="text-input">…or paste deliverable text</label>
+        <textarea id="text-input" rows="7" spellcheck="false"
+          placeholder="Paste the exact deliverable contents here"></textarea>
+        <div class="btn-row">
+          <button type="button" id="verify-btn" class="btn primary">Compute SHA-256 &amp; compare</button>
+          <button type="button" id="sample-btn" class="btn ghost">Load sample deliverable</button>
+        </div>
+        <p class="hint">The sample button loads the exact bytes of
+          <code>examples/sample-worker/deliverable.json</code>, whose digest the worker submitted
+          for every milestone of agreement #0. It should match.</p>
+      </div>
+      <div class="verify-result" id="verify-result" aria-live="polite">
+        <p class="placeholder">No verification run yet.</p>
+        <dl class="digest-list">
+          <div><dt>Expected (evidence file)</dt><dd><code>b2a06d49…21b679</code></dd></div>
+          <div><dt>On chain (agreement #0 milestones)</dt><dd><code id="chain-digest">waiting for RPC…</code></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="roles-h">
+    <h2 id="roles-h">Who may do what — and why these buttons are disabled</h2>
+    <p class="section-note">This dashboard holds no keys and cannot sign. Every state-changing call
+      requires the named role's own signature (<code>require_auth</code> in the contract), made from
+      their wallet or the Stellar CLI. The buttons below are disabled on purpose: a fake
+      “approve” button that cannot actually authorize anything would be dishonest UI.</p>
+    <div class="roles">
+      <article class="role">
+        <h3>Owner</h3>
+        <p class="role-addr"><code data-addr="owner">GCTWJV3L…JYUAL</code></p>
+        <ul><li>Creates agreements</li><li>Funds the exact escrow total</li><li>Cancels before acceptance for a full refund</li></ul>
+        <button type="button" class="btn" disabled aria-describedby="why-owner">Fund / Cancel</button>
+        <p class="why" id="why-owner">Disabled: needs the owner's signature. Read-only dashboard.</p>
+      </article>
+      <article class="role">
+        <h3>Worker</h3>
+        <p class="role-addr"><code data-addr="worker">GDU2RAI6…PACM</code></p>
+        <ul><li>Accepts a funded agreement</li><li>Submits a milestone evidence digest</li><li>Receives each approved release</li></ul>
+        <button type="button" class="btn" disabled aria-describedby="why-worker">Accept / Submit evidence</button>
+        <p class="why" id="why-worker">Disabled: needs the worker's signature. Read-only dashboard.</p>
+      </article>
+      <article class="role">
+        <h3>Reviewer</h3>
+        <p class="role-addr"><code data-addr="reviewer">GAHOOUYU…OJGU</code></p>
+        <ul><li>Judges submitted work</li><li>Approves a milestone, releasing payment atomically</li><li>Cannot redirect funds elsewhere</li></ul>
+        <button type="button" class="btn" disabled aria-describedby="why-reviewer">Approve &amp; release</button>
+        <p class="why" id="why-reviewer">Disabled: needs the reviewer's signature. Read-only dashboard.</p>
+      </article>
+      <article class="role v2">
+        <h3>Resolver <span class="tag">v2 live</span></h3>
+        <p class="role-addr">Not assigned in v1</p>
+        <ul><li>Would arbitrate disputed milestones</li><li>Would split or return escrowed funds</li><li>Design work, not deployed code</li></ul>
+        <button type="button" class="btn" disabled aria-describedby="why-resolver">Resolve dispute</button>
+        <p class="why" id="why-resolver">Disabled here: this dashboard is read-only. The resolver acts on the v2 contract via CLI/wallet signing.</p>
+      </article>
+    </div>
+    <p class="section-note">Unauthorized calls are rejected by the contract itself, not by this page:
+      wrong-role fund/accept/submit/approve/cancel attempts fail authorization or state checks on chain.</p>
+  </section>
+
+  <section aria-labelledby="tx-h">
+    <h2 id="tx-h">Testnet transaction evidence</h2>
+    <p class="section-note">Every step of the demonstration run, from
+      <code>evidence/testnet-run.json</code>. Links open the Stellar Expert testnet explorer.</p>
+    <div class="table-wrap">
+      <table id="tx-table">
+        <thead><tr><th scope="col">Step</th><th scope="col">Ledger</th><th scope="col">Transaction hash</th><th scope="col">Explorer</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>AGENTPACT v1 · Stellar Testnet prototype · test assets have no monetary value ·
+     read-only dashboard, no keys, no signing. Contract state above is read live from
+     <code>soroban-testnet.stellar.org</code> when the RPC answers; if it does not, the page
+     says so and labels the fallback data as recorded evidence, not live state.</p>
+</footer>
+
+<script src="../node_modules/@stellar/stellar-sdk/dist/stellar-sdk.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
