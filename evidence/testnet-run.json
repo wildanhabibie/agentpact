@@ -1,0 +1,126 @@
+{
+  "network": "testnet",
+  "rpc": "https://soroban-testnet.stellar.org",
+  "startedAt": "2026-12-18T13:06:04.308Z",
+  "steps": [
+    {
+      "label": "upload-wasm",
+      "txHash": "27bdefa6f66b7dcf076dbdf795fd87287a6ddc1cb2040e4500826299576a6ef4",
+      "ledger": 6315103,
+      "returnValue": "fe951be4654e44a9dc78e5d3b2a7e0bfde7a6d253fc9cffb6cbf180bc26c9aeb"
+    },
+    {
+      "label": "create-contract",
+      "txHash": "a2772b4b9dd794ea14887dc19eec4de3070469230fec2a156df5d45f0605e34e",
+      "ledger": 6315104,
+      "returnValue": "CAXN26VWN4QZKCCTO3VRMJUHVL3OWD7ATF2A7JDPBBJ6ADWZ22WQOGAD"
+    },
+    {
+      "label": "agreement-create",
+      "txHash": "e82b3b4ef2eb083daf453cecca19fcd6179d5ebe8bc8927c8f301a34a278dd8f",
+      "ledger": 6315105,
+      "returnValue": "0"
+    },
+    {
+      "label": "agreement-fund-escrow",
+      "txHash": "98b9c172f0bd017375d07d624d2c1c9d45019c97d1390be442f6670010eb98d8",
+      "ledger": 6315106,
+      "returnValue": null
+    },
+    {
+      "label": "agreement-accept",
+      "txHash": "3cd59a059d9af20a762192a88863869522afd429dddc2792d5699307733d8a7b",
+      "ledger": 6315107,
+      "returnValue": null
+    },
+    {
+      "label": "milestone-0-submit-evidence",
+      "txHash": "ae63c0baed251f3c9a585fe43b9a2d3910cadba023c33cbbb98dc5af078272e6",
+      "ledger": 6315108,
+      "returnValue": null
+    },
+    {
+      "label": "milestone-0-approve-release",
+      "txHash": "83751c4e81e05d22fe011b06270c28c1254a9285093f518f52f179732fcf8f6f",
+      "ledger": 6315109,
+      "returnValue": null
+    },
+    {
+      "label": "milestone-1-submit-evidence",
+      "txHash": "01339d2abb07d90d6d368a4c23a9b795fb62e2b853bca472a3b37c2c048fe2be",
+      "ledger": 6315110,
+      "returnValue": null
+    },
+    {
+      "label": "milestone-1-approve-release",
+      "txHash": "e0c758933c65690017fed8dac8e26e78432bf7772c3aba9f5054d5824644fb77",
+      "ledger": 6315111,
+      "returnValue": null
+    },
+    {
+      "label": "milestone-2-submit-evidence",
+      "txHash": "7108fa24171803e5a15737aa89ced92219ca44f92b9fb5dbcc1d3cbf5d6f54c2",
+      "ledger": 6315112,
+      "returnValue": null
+    },
+    {
+      "label": "milestone-2-approve-release",
+      "txHash": "6ff88be340c6804afb54f0d258fb99126402cac15b38e188151a1334d8f37880",
+      "ledger": 6315113,
+      "returnValue": null
+    },
+    {
+      "label": "refund-agreement-create",
+      "txHash": "e322f7c668db6b1575ae09f82fc5fed235c0db5176ada175c028b47c974c5401",
+      "ledger": 6315114,
+      "returnValue": "1"
+    },
+    {
+      "label": "refund-agreement-fund",
+      "txHash": "00a9a458538452a1ef7bd55844baaf72661b37ca91e0db926c940a0c4e694062",
+      "ledger": 6315115,
+      "returnValue": null
+    },
+    {
+      "label": "refund-agreement-cancel",
+      "txHash": "6461efe989f378a0af080aa361e6dac768969b9313f2ed2acd15095e4d501979",
+      "ledger": 6315116,
+      "returnValue": null
+    }
+  ],
+  "addresses": {
+    "owner": "GCTWJV3L53NXENTWABG4KMZXJPTFONFDPYR2PTNFEKQUM7GPN7ZJYUAL",
+    "worker": "GDU2RAI6ALN53DUHVSQQOOOER2GK4ZZCG2OCBQ3SINPWVEJJVGBKPACM",
+    "reviewer": "GAHOOUYUHPS3GULJG4IMYIKHOZJXK6NLNVKRHJYXPHBRC4FMYQVLOJGU",
+    "asset": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+  },
+  "wasmSha256": "fe951be4654e44a9dc78e5d3b2a7e0bfde7a6d253fc9cffb6cbf180bc26c9aeb",
+  "wasmBytes": 10103,
+  "contractId": "CAXN26VWN4QZKCCTO3VRMJUHVL3OWD7ATF2A7JDPBBJ6ADWZ22WQOGAD",
+  "specSha256": "fcf81db4b3cb6c67627fee03c2487268c81cc5d311f34d01a0654f4039271741",
+  "deliverableSha256": "b2a06d492eead633894a998936e4ff848e7da8c56cc8c2895df260352221b679",
+  "balancesBefore": {
+    "owner": "9994.8521555",
+    "worker": "10000.0000000"
+  },
+  "agreementId": "0",
+  "accountingFinal": [
+    "1000000000",
+    "1000000000",
+    "0",
+    "0"
+  ],
+  "agreementStatusFinal": 3,
+  "refundAgreementId": "1",
+  "refundAccountingFinal": [
+    "100000000",
+    "0",
+    "100000000",
+    "0"
+  ],
+  "balancesAfter": {
+    "owner": "9894.6908943",
+    "worker": "10099.9917344"
+  },
+  "finishedAt": "2026-12-18T13:07:17.187Z"
+}

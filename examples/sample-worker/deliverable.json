@@ -1,0 +1,9 @@
+{
+  "task": "AI-assisted documentation task",
+  "artifact": "structured documentation report",
+  "generatedBy": "deterministic sample worker (not a live AI model)",
+  "checks": [
+    "schema-valid",
+    "links-checked"
+  ]
+}

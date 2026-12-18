@@ -1,0 +1,20 @@
+{
+  "name": "agentpact",
+  "version": "1.0.0",
+  "description": "Programmable work agreements and milestone escrow for humans, freelancers, developers, and autonomous AI agents — on Stellar Testnet.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "private": "true",
+  "type": "module",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  }
+}

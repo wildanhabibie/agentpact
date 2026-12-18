@@ -1,0 +1,6 @@
+/target
+.env
+*.secret
+evidence/identities.local.json
+.stellar-local/
+node_modules/
